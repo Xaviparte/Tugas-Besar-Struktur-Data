@@ -15,9 +15,9 @@ struct GameState {
     unsigned int seed;
 };
 
-string toLowerStr(string s); // Samakan huruf kecil
-int nextRandom(GameState &state, int maxVal); // Angka acak
-void advanceTime(GameState &state, struct OrderQueue &Q, int costWaktu); // Majukan waktu & update queue
+string toLowerStr(string s);
+int nextRandom(GameState &state, int maxVal);
+void advanceTime(GameState &state, struct OrderQueue &Q, int costWaktu);
 
 // 1. order queue (FIFO)
 struct Order {
@@ -47,9 +47,9 @@ bool dequeue(OrderQueue &Q, Order &out);
 void showQueue(OrderQueue Q);
 
 // subprogram tambahan queue
-void tickOrderTimer(OrderQueue &Q, int costWaktu, int &skor, int &orderGagal); // Kurangi waktu & hapus yang expired
-bool serveFrontOrder(OrderQueue &Q, string namaMenuMasakan, int costWaktu, GameState &state); // Sajikan order terdepan jika cocok
-void generateRandomOrder(OrderQueue &Q, const struct KitchenMLL &M, GameState &state, int &nextOrderId, int costWaktu); // Buat order acak
+void tickOrderTimer(OrderQueue &Q, int costWaktu, int &skor, int &orderGagal);
+bool serveFrontOrder(OrderQueue &Q, string namaMenuMasakan, int costWaktu, GameState &state);
+void generateRandomOrder(OrderQueue &Q, const struct KitchenMLL &M, GameState &state, int &nextOrderId, int costWaktu);
 
 // 2. plate stack (LIFO)
 struct Plate {
@@ -77,8 +77,8 @@ bool peekTop(PlateStack S, Plate &out);
 void showStack(PlateStack S, string label);
 
 // subprogram tambahan stack
-int washPlates(PlateStack &dirtyStack, PlateStack &cleanStack, int jumlah, int costWaktu, OrderQueue &Q, GameState &state); // Cuci piring kotor jadi bersih
-bool usePlateForServing(PlateStack &cleanStack, PlateStack &dirtyStack, int &usedPlateId, int costWaktu, OrderQueue &Q, GameState &state); // Pakai 1 piring bersih untuk saji
+int washPlates(PlateStack &dirtyStack, PlateStack &cleanStack, int jumlah, int costWaktu, OrderQueue &Q, GameState &state);
+bool usePlateForServing(PlateStack &cleanStack, PlateStack &dirtyStack, int &usedPlateId, int costWaktu, OrderQueue &Q, GameState &state);
 
 
 // 3. recipe & ingredient (MLL)
@@ -139,7 +139,7 @@ void showAllRecipes(KitchenMLL M);
 
 // subprogram tambahan MLL
 bool canCookMenu(KitchenMLL M, string namaMenu);
-bool consumeIngredients(KitchenMLL &M, string namaMenu, int costWaktu, OrderQueue &Q, GameState &state); // Kurangi stok bahan saat masak
+bool consumeIngredients(KitchenMLL &M, string namaMenu, int costWaktu, OrderQueue &Q, GameState &state);
 void showCookableMenus(KitchenMLL M);
 
 // 4.  Leaderboard
@@ -167,6 +167,6 @@ void recordGameToLeaderboard(LeaderboardList &L, string namaPemain, const GameSt
 void showLeaderboard(LeaderboardList L);
 
 // helper & inisialisasi data awal
-void initDefaultKitchen(KitchenMLL &M, OrderQueue &Q, PlateStack &cleanS, PlateStack &dirtyS, GameState &state, int &nextOrderId); // Isi data awal simulasi
+void initDefaultKitchen(KitchenMLL &M, OrderQueue &Q, PlateStack &cleanS, PlateStack &dirtyS, GameState &state, int &nextOrderId);
 
 #endif
