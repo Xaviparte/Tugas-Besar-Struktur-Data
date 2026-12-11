@@ -1,6 +1,10 @@
 #include "overcooked.h"
 
+<<<<<<< HEAD
 string toLowerstr(string s) {
+=======
+string toLowerStr(string s) {
+>>>>>>> 9d6c82e70c80b0d794e7d73022e7ced098a72494
     for (int i = 0; i < (int)s.length(); i++) {
         if (s[i] >= 'A' && s[i] <= 'Z') {
             s[i] = s[i] + 32;
@@ -9,6 +13,7 @@ string toLowerstr(string s) {
     return s;
 }
 
+<<<<<<< HEAD
 // LCG sederhana untuk random angka tanpa library tambahan
 int nextrandom(gamestate &state, int maxval) {
     if (maxval <= 0) {
@@ -38,11 +43,42 @@ bool isEmptyqueue(orderqueue q) {
 
 elmorder* allocateorder(order x) {
     elmorder* p = new elmorder;
+=======
+int nextRandom(GameState &state, int maxVal) {
+    if (maxVal <= 0) {
+        return 0;
+    }
+    state.seed = state.seed * 1103515245u + 12345u;
+    return (int)(state.seed % (unsigned int)maxVal);
+}
+
+void advanceTime(GameState &state, OrderQueue &Q, int costWaktu) {
+    if (costWaktu <= 0) {
+        return;
+    }
+    state.waktuBerjalan += costWaktu;
+    tickOrderTimer(Q, costWaktu, state.skor, state.orderGagal);
+}
+
+void createQueue(OrderQueue &Q) {
+    Q.head = nullptr;
+    Q.tail = nullptr;
+    Q.count = 0;
+}
+
+bool isEmptyQueue(OrderQueue Q) {
+    return Q.head == nullptr;
+}
+
+ElmOrder* allocateOrder(Order x) {
+    ElmOrder* p = new ElmOrder;
+>>>>>>> 9d6c82e70c80b0d794e7d73022e7ced098a72494
     p->info = x;
     p->next = nullptr;
     return p;
 }
 
+<<<<<<< HEAD
 void enqueue(orderqueue &q, order x) {
     elmorder* p = allocateorder(x);
     if (isEmptyqueue(q)) {
@@ -73,10 +109,43 @@ bool dequeue(orderqueue &q, order &out) {
 void showqueue(orderqueue q) {
     cout << "Daftar Antrean Pesanan:" << endl;
     if (isEmptyqueue(q)) {
+=======
+void enqueue(OrderQueue &Q, Order x) {
+    ElmOrder* p = allocateOrder(x);
+    if (isEmptyQueue(Q)) {
+        Q.head = p;
+        Q.tail = p;
+    } else {
+        Q.tail->next = p;
+        Q.tail = p;
+    }
+    Q.count++;
+}
+
+bool dequeue(OrderQueue &Q, Order &out) {
+    if (isEmptyQueue(Q)) {
+        return false;
+    }
+    ElmOrder* p = Q.head;
+    out = p->info;
+    Q.head = Q.head->next;
+    if (Q.head == nullptr) {
+        Q.tail = nullptr;
+    }
+    delete p;
+    Q.count--;
+    return true;
+}
+
+void showQueue(OrderQueue Q) {
+    cout << "Daftar Antrean Pesanan:" << endl;
+    if (isEmptyQueue(Q)) {
+>>>>>>> 9d6c82e70c80b0d794e7d73022e7ced098a72494
         cout << "Antrean kosong." << endl;
         return;
     }
 
+<<<<<<< HEAD
     elmorder* p = q.head;
     int no = 1;
     while (p != nullptr) {
@@ -84,11 +153,21 @@ void showqueue(orderqueue q) {
              << " - " << p->info.namamenu
              << " (Sisa waktu: " << p->info.sisawaktu
              << " dtk, Skor: " << p->info.skordasar << ")" << endl;
+=======
+    ElmOrder* p = Q.head;
+    int no = 1;
+    while (p != nullptr) {
+        cout << no << ". ID " << p->info.idOrder
+             << " - " << p->info.namaMenu
+             << " (Sisa waktu: " << p->info.sisaWaktu
+             << ", Skor: " << p->info.skorDasar << ")" << endl;
+>>>>>>> 9d6c82e70c80b0d794e7d73022e7ced098a72494
         p = p->next;
         no++;
     }
 }
 
+<<<<<<< HEAD
 void tickOrdertimer(orderqueue &q, int costwaktu, int &skor, int &ordergagal) {
     if (costwaktu <= 0 || isEmptyqueue(q)) {
         return;
@@ -111,10 +190,34 @@ void tickOrdertimer(orderqueue &q, int costwaktu, int &skor, int &ordergagal) {
             if (prev == nullptr) {
                 q.head = curr->next;
                 curr = q.head;
+=======
+void tickOrderTimer(OrderQueue &Q, int costWaktu, int &skor, int &orderGagal) {
+    if (costWaktu <= 0 || isEmptyQueue(Q)) {
+        return;
+    }
+
+    ElmOrder* prev = nullptr;
+    ElmOrder* curr = Q.head;
+
+    while (curr != nullptr) {
+        curr->info.sisaWaktu -= costWaktu;
+
+        if (curr->info.sisaWaktu <= 0) {
+            cout << "Pesanan ID " << curr->info.idOrder
+                 << " (" << curr->info.namaMenu << ") kehabisan waktu. Skor berkurang 10." << endl;
+            skor -= 10;
+            orderGagal++;
+
+            ElmOrder* hapus = curr;
+            if (prev == nullptr) {
+                Q.head = curr->next;
+                curr = Q.head;
+>>>>>>> 9d6c82e70c80b0d794e7d73022e7ced098a72494
             } else {
                 prev->next = curr->next;
                 curr = curr->next;
             }
+<<<<<<< HEAD
             if (q.head == nullptr) {
                 q.tail = nullptr;
             } else if (hapus == q.tail) {
@@ -122,6 +225,15 @@ void tickOrdertimer(orderqueue &q, int costwaktu, int &skor, int &ordergagal) {
             }
             delete hapus;
             q.count--;
+=======
+            if (Q.head == nullptr) {
+                Q.tail = nullptr;
+            } else if (hapus == Q.tail) {
+                Q.tail = prev;
+            }
+            delete hapus;
+            Q.count--;
+>>>>>>> 9d6c82e70c80b0d794e7d73022e7ced098a72494
         } else {
             prev = curr;
             curr = curr->next;
@@ -129,12 +241,18 @@ void tickOrdertimer(orderqueue &q, int costwaktu, int &skor, int &ordergagal) {
     }
 }
 
+<<<<<<< HEAD
 bool serveFrontorder(orderqueue &q, string namamenumasakan, int costwaktu, gamestate &state) {
     if (isEmptyqueue(q)) {
+=======
+bool serveFrontOrder(OrderQueue &Q, string namaMenuMasakan, int costWaktu, GameState &state) {
+    if (isEmptyQueue(Q)) {
+>>>>>>> 9d6c82e70c80b0d794e7d73022e7ced098a72494
         cout << "Antrean pesanan kosong." << endl;
         return false;
     }
 
+<<<<<<< HEAD
     if (toLowerstr(q.head->info.namamenu) != toLowerstr(namamenumasakan)) {
         cout << "Pesanan terdepan adalah " << q.head->info.namamenu
              << ", tidak cocok dengan " << namamenumasakan << "." << endl;
@@ -162,16 +280,51 @@ void generateRandomorder(orderqueue &q, const kitchenmll &m, gamestate &state, i
     }
 
     if (totalmenu == 0) {
+=======
+    if (toLowerStr(Q.head->info.namaMenu) != toLowerStr(namaMenuMasakan)) {
+        cout << "Pesanan terdepan adalah " << Q.head->info.namaMenu
+             << ", tidak cocok dengan " << namaMenuMasakan << "." << endl;
+        return false;
+    }
+
+    Order selesai;
+    dequeue(Q, selesai);
+    state.skor += selesai.skorDasar;
+    state.orderSukses++;
+
+    cout << "Pesanan ID " << selesai.idOrder << " (" << selesai.namaMenu
+         << ") berhasil disajikan. Skor bertambah " << selesai.skorDasar << "." << endl;
+
+    advanceTime(state, Q, costWaktu);
+    return true;
+}
+
+void generateRandomOrder(OrderQueue &Q, const KitchenMLL &M, GameState &state, int &nextOrderId, int costWaktu) {
+    int totalMenu = 0;
+    ElmMenu* p = M.firstMenu;
+    while (p != nullptr) {
+        totalMenu++;
+        p = p->next;
+    }
+
+    if (totalMenu == 0) {
+>>>>>>> 9d6c82e70c80b0d794e7d73022e7ced098a72494
         cout << "Belum ada menu yang tersedia." << endl;
         return;
     }
 
+<<<<<<< HEAD
     int target = nextrandom(state, totalmenu);
     p = m.firstmenu;
+=======
+    int target = nextRandom(state, totalMenu);
+    p = M.firstMenu;
+>>>>>>> 9d6c82e70c80b0d794e7d73022e7ced098a72494
     for (int i = 0; i < target; i++) {
         p = p->next;
     }
 
+<<<<<<< HEAD
     order baru;
     baru.idorder = nextorderid;
     nextorderid++;
@@ -699,4 +852,18 @@ void initDefaultkitchen(kitchenmll &m, orderqueue &q, platestack &cleans, plates
 
     enqueue(q, {nextorderid++, "Classic Burger", 35, 50});
     enqueue(q, {nextorderid++, "Fresh Salad", 40, 35});
+=======
+    Order baru;
+    baru.idOrder = nextOrderId;
+    nextOrderId++;
+    baru.namaMenu = p->info.namaMenu;
+    baru.sisaWaktu = 20 + nextRandom(state, 16);
+    baru.skorDasar = p->info.skorMenu;
+
+    enqueue(Q, baru);
+    cout << "Pesanan baru masuk: ID " << baru.idOrder << " - " << baru.namaMenu
+         << " (Sisa waktu: " << baru.sisaWaktu << ", Skor: " << baru.skorDasar << ")" << endl;
+
+    advanceTime(state, Q, costWaktu);
+>>>>>>> 9d6c82e70c80b0d794e7d73022e7ced098a72494
 }
