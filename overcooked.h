@@ -6,131 +6,158 @@
 
 using namespace std;
 
-// 1. order queue (queue linked list)
-struct Order {
-    int idOrder;
-    string namaMenu;
-    int sisaWaktu;
-    int skorDasar;
+struct gamestate {
+    int waktuberjalan;
+    int skor;
+    int ordersukses;
+    int ordergagal;
+    unsigned int seed;
 };
 
-struct ElmOrder {
-    Order info;
-    ElmOrder* next;
+string toLowerstr(string s);
+int nextrandom(gamestate &state, int maxval);
+void advancetime(gamestate &state, struct orderqueue &q, int costwaktu);
+
+// 1. Order Queue (FIFO)
+struct order {
+    int idorder;
+    string namamenu;
+    int sisawaktu;
+    int skordasar;
 };
 
-struct OrderQueue {
-    ElmOrder* head;
-    ElmOrder* tail;
+struct elmorder {
+    order info;
+    elmorder* next;
+};
+
+struct orderqueue {
+    elmorder* head;
+    elmorder* tail;
     int count;
 };
 
-// queue primitif
-void createQueue(OrderQueue &Q);
-bool isEmptyQueue(OrderQueue Q);
-ElmOrder* allocateOrder(Order x);
-void enqueue(OrderQueue &Q, Order x);
-bool dequeue(OrderQueue &Q, Order &out);
-void showQueue(OrderQueue Q);
+void createqueue(orderqueue &q);
+bool isEmptyqueue(orderqueue q);
+elmorder* allocateorder(order x);
+void enqueue(orderqueue &q, order x);
+bool dequeue(orderqueue &q, order &out);
+void showqueue(orderqueue q);
 
-// subprogram tambahan queue
-void tickOrderTimer(OrderQueue &Q, int durasi, int &skor, int &orderGagal);
-bool serveMatchingOrder(OrderQueue &Q, string namaMenu, int &skor, int &orderSukses);
-void showMostUrgentOrder(OrderQueue Q);
+void tickOrdertimer(orderqueue &q, int costwaktu, int &skor, int &ordergagal);
+bool serveFrontorder(orderqueue &q, string namamenumasakan, int costwaktu, gamestate &state);
+void generateRandomorder(orderqueue &q, const struct kitchenmll &m, gamestate &state, int &nextorderid, int costwaktu);
 
-// 2. plate stack (stack linked list)
-struct Plate {
-    int idPlate;
-    string status; // "Bersih" atau "Kotor"
+// 2. Plate Stack (LIFO)
+struct plate {
+    int idplate;
+    string status;
 };
 
-struct ElmPlate {
-    Plate info;
-    ElmPlate* next;
+struct elmplate {
+    plate info;
+    elmplate* next;
 };
 
-struct PlateStack {
-    ElmPlate* top;
+struct platestack {
+    elmplate* top;
     int count;
 };
 
-// stack primitif
-void createStack(PlateStack &S);
-bool isEmptyStack(PlateStack S);
-ElmPlate* allocatePlate(Plate x);
-void push(PlateStack &S, Plate x);
-bool pop(PlateStack &S, Plate &out);
-bool peekTop(PlateStack S, Plate &out);
-void showStack(PlateStack S, string label);
+void createstack(platestack &s);
+bool isEmptystack(platestack s);
+elmplate* allocateplate(plate x);
+void push(platestack &s, plate x);
+bool pop(platestack &s, plate &out);
+bool peektop(platestack s, plate &out);
+void showstack(platestack s, string label);
 
-// subprogram tambahan stack
-int washPlates(PlateStack &dirtyStack, PlateStack &cleanStack, int jumlah);
-bool usePlateForServing(PlateStack &cleanStack, PlateStack &dirtyStack, int &usedPlateId);
+int washplates(platestack &dirtystack, platestack &cleanstack, int jumlah, int costwaktu, orderqueue &q, gamestate &state);
+bool usePlateforserving(platestack &cleanstack, platestack &dirtystack, int &usedplateid, int costwaktu, orderqueue &q, gamestate &state);
 
-
-// 3. recipe & ingredient (MLL)
-struct Ingredient {
-    string idBahan;
-    string namaBahan;
+// 3. Recipe & Ingredient (MLL)
+struct ingredient {
+    string idbahan;
+    string namabahan;
     int stok;
 };
 
-struct ElmIngredient {
-    Ingredient info;
-    ElmIngredient* next;
+struct elmingredient {
+    ingredient info;
+    elmingredient* next;
 };
 
-struct ElmRelasi {
-    ElmIngredient* ptrBahan;
-    int qtyButuh;
-    ElmRelasi* next;
+struct elmrelasi {
+    elmingredient* ptrbahan;
+    int qtybutuh;
+    elmrelasi* next;
 };
 
-struct Menu {
-    string idMenu;
-    string namaMenu;
-    int durasiMasak;
-    int skorMenu;
+struct menu {
+    string idmenu;
+    string namamenu;
+    int durasimasak;
+    int skormenu;
 };
 
-struct ElmMenu {
-    Menu info;
-    ElmRelasi* firstRelasi;
-    ElmMenu* next;
+struct elmmenu {
+    menu info;
+    elmrelasi* firstrelasi;
+    elmmenu* next;
 };
 
-struct KitchenMLL {
-    ElmMenu* firstMenu;
-    ElmIngredient* firstIngredient;
+struct kitchenmll {
+    elmmenu* firstmenu;
+    elmingredient* firstingredient;
 };
 
-// MLL primitif
-void createMLL(KitchenMLL &M);
-ElmMenu* allocateMenu(Menu x);
-ElmIngredient* allocateIngredient(Ingredient x);
-ElmRelasi* allocateRelasi(ElmIngredient* ptrBahan, int qty);
+void createmll(kitchenmll &m);
+elmmenu* allocatemenu(menu x);
+elmingredient* allocateingredient(ingredient x);
+elmrelasi* allocaterelasi(elmingredient* ptrbahan, int qty);
 
-bool insertMenu(KitchenMLL &M, Menu x);
-bool insertIngredient(KitchenMLL &M, Ingredient x);
-ElmMenu* searchMenuById(KitchenMLL M, string idMenu);
-ElmMenu* searchMenuByName(KitchenMLL M, string namaMenu);
-ElmIngredient* searchIngredientById(KitchenMLL M, string idBahan);
+bool insertmenu(kitchenmll &m, menu x);
+bool insertingredient(kitchenmll &m, ingredient x);
+elmmenu* searchMenubyid(kitchenmll m, string idmenu);
+elmmenu* searchMenubyname(kitchenmll m, string namamenu);
+elmingredient* searchIngredientbyid(kitchenmll m, string idbahan);
 
-bool connectMenuIngredient(KitchenMLL &M, string idMenu, string idBahan, int qty);
-bool restockIngredient(KitchenMLL &M, string idBahan, int tambahStok);
-bool deleteMenu(KitchenMLL &M, string idMenu);
-bool deleteIngredient(KitchenMLL &M, string idBahan);
+bool connectMenuingredient(kitchenmll &m, string idmenu, string idbahan, int qty);
+bool restockingredient(kitchenmll &m, string idbahan, int tambahstok);
+bool deletemenu(kitchenmll &m, string idmenu);
+bool deleteingredient(kitchenmll &m, string idbahan);
 
-void showAllIngredients(KitchenMLL M);
-void showAllRecipes(KitchenMLL M);
+void showAllingredients(kitchenmll m);
+void showAllrecipes(kitchenmll m);
 
-// subprogram tambahan MLL
-bool canCookMenu(KitchenMLL M, string namaMenu);
-bool consumeIngredients(KitchenMLL &M, string namaMenu);
-void showCookableMenus(KitchenMLL M);
+bool canCookmenu(kitchenmll m, string namamenu);
+bool consumeingredients(kitchenmll &m, string namamenu, int costwaktu, orderqueue &q, gamestate &state);
+void showCookablemenus(kitchenmll m);
 
-// helper & inisialisasi data awal
-string toLowerStr(string s);
-void initDefaultKitchen(KitchenMLL &M, OrderQueue &Q, PlateStack &cleanS, PlateStack &dirtyS, int &nextOrderId);
+// 4. Leaderboard
+struct leaderboardentry {
+    string namapemain;
+    int skorakhir;
+    int ordersukses;
+    int ordergagal;
+};
+
+struct elmleaderboard {
+    leaderboardentry info;
+    elmleaderboard* next;
+};
+
+struct leaderboardlist {
+    elmleaderboard* head;
+    int count;
+};
+
+void createleaderboard(leaderboardlist &l);
+elmleaderboard* allocateleaderboard(leaderboardentry x);
+void insertSortedleaderboard(leaderboardlist &l, leaderboardentry x);
+void recordGametoleaderboard(leaderboardlist &l, string namapemain, const gamestate &state);
+void showleaderboard(leaderboardlist l);
+
+void initDefaultkitchen(kitchenmll &m, orderqueue &q, platestack &cleans, platestack &dirtys, gamestate &state, int &nextorderid);
 
 #endif
