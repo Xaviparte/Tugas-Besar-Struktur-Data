@@ -1,0 +1,55 @@
+commit 18d6d90b8f203399ae9b4f2300915a72859c6cb8
+Merge: 4b23e7f 9d6c82e
+Author: Xaviparte <johnbontim@gmail.com>
+Date:   Fri Dec 11 22:57:34 2026 +0700
+
+    merge conflict
+
+commit 4b23e7f5de7047603c6071316b00b96109362376
+Author: Xaviparte <johnbontim@gmail.com>
+Date:   Fri Dec 11 22:49:44 2026 +0700
+
+    update source and main
+
+commit 9d6c82e70c80b0d794e7d73022e7ced098a72494
+Author: syifarahim <syifa.rahim177@gmail.com>
+Date:   Sun Nov 29 15:23:27 2026 +0700
+
+    Revisi
+
+commit dc1b2a9401b1f58ca4a94c030a2e5506a48c7062
+Author: syifarahim <syifa.rahim177@gmail.com>
+Date:   Sun Nov 29 15:18:34 2026 +0700
+
+    Revisi
+
+commit 789df231dc11c2f5d16c257b2c46dc2a3063e64e
+Author: syifarahim <syifa.rahim177@gmail.com>
+Date:   Sun Nov 29 15:12:35 2026 +0700
+
+    Update logika di Code::Blocks
+
+commit bf776a16cfca65a129cb7ca20b247d8e84ee3b61
+Author: syifarahim <syifa.rahim177@gmail.com>
+Date:   Sun Nov 29 12:55:48 2026 +0700
+
+    Update logika di Code::Blocks
+
+commit 974fa414b7b22842873ae0199c340f4d91d708a0
+Merge: d0ee0a9 eda7358
+Author: Xaviparte <johnbontim@gmail.com>
+Date:   Sun Nov 29 01:01:48 2026 +0700
+
+    Merge branch 'main' of https://github.com/Xaviparte/Tugas-Besar-Struktur-Data
+
+commit d0ee0a9691b3383c9bb344de677ca6cbe1ad495e
+Author: Xaviparte <johnbontim@gmail.com>
+Date:   Sun Nov 29 01:00:20 2026 +0700
+
+    Initial commit project overcooked
+
+commit eda73581509e60e3751bd384bf65a6a89423b837
+Author: zalfiqriah-ai <zalfiqriah@gmail.com>
+Date:   Sun Nov 29 00:40:40 2026 +0700
+
+    Initial commit
