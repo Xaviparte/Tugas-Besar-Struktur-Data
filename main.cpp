@@ -1,28 +1,5 @@
 #include "overcooked.h"
 
-int inputint(const char prompt[]) {
-    int val;
-    while (true) {
-        cout << prompt;
-        if (cin >> val) {
-            cin.ignore(10000, '\n');
-            return val;
-        }
-        cin.clear();
-        cin.ignore(10000, '\n');
-        cout << "Input tidak valid, masukkan angka." << endl;
-    }
-}
-
-void inputline(const char prompt[], char out[], int maxLen) {
-    cout << prompt;
-    cin.getline(out, maxLen);
-    if (cin.fail()) {
-        cin.clear();
-        cin.ignore(10000, '\n');
-    }
-}
-
 void showdashboard(orderqueue q, platestack cleans, platestack dirtys, gamestate state) {
     cout << "\n==========================================" << endl;
     cout << "       OVERCOOKED CONSOLE SIMULATOR       " << endl;
@@ -52,7 +29,8 @@ void menuResepdanbahan(kitchenmll &m) {
         cout << "8. Hapus Menu" << endl;
         cout << "9. Hapus Bahan" << endl;
         cout << "0. Kembali" << endl;
-        pil = inputint("Pilihan: ");
+        cout << "Pilihan: ";
+        cin >> pil;
 
         if (pil == 1) {
             showAllrecipes(m);
@@ -62,9 +40,12 @@ void menuResepdanbahan(kitchenmll &m) {
             showCookablemenus(m);
         } else if (pil == 4) {
             ingredient ing;
-            inputline("ID Bahan (cth B06): ", ing.idbahan, 15);
-            inputline("Nama Bahan: ", ing.namabahan, 50);
-            ing.stok = inputint("Stok Awal: ");
+            cout << "ID Bahan (cth B06): ";
+            cin >> ing.idbahan;
+            cout << "Nama Bahan (tanpa spasi): ";
+            cin >> ing.namabahan;
+            cout << "Stok Awal: ";
+            cin >> ing.stok;
             if (ing.stok < 0) ing.stok = 0;
             if (insertingredient(m, ing)) {
                 cout << "Bahan berhasil ditambahkan." << endl;
@@ -74,8 +55,11 @@ void menuResepdanbahan(kitchenmll &m) {
         } else if (pil == 5) {
             showAllingredients(m);
             char id[15];
-            inputline("Masukkan ID Bahan untuk restock: ", id, 15);
-            int jml = inputint("Jumlah tambahan stok: ");
+            int jml;
+            cout << "Masukkan ID Bahan untuk restock: ";
+            cin >> id;
+            cout << "Jumlah tambahan stok: ";
+            cin >> jml;
             if (restockingredient(m, id, jml)) {
                 cout << "Stok berhasil ditambahkan." << endl;
             } else {
@@ -83,10 +67,14 @@ void menuResepdanbahan(kitchenmll &m) {
             }
         } else if (pil == 6) {
             menu menubaru;
-            inputline("ID Menu (cth M04): ", menubaru.idmenu, 15);
-            inputline("Nama Menu: ", menubaru.namamenu, 50);
-            menubaru.durasimasak = inputint("Durasi Masak (detik): ");
-            menubaru.skormenu = inputint("Skor Dasar Menu: ");
+            cout << "ID Menu (cth M04): ";
+            cin >> menubaru.idmenu;
+            cout << "Nama Menu (tanpa spasi): ";
+            cin >> menubaru.namamenu;
+            cout << "Durasi Masak (detik): ";
+            cin >> menubaru.durasimasak;
+            cout << "Skor Dasar Menu: ";
+            cin >> menubaru.skormenu;
             if (menubaru.durasimasak <= 0) menubaru.durasimasak = 5;
             if (menubaru.skormenu <= 0) menubaru.skormenu = 30;
             if (insertmenu(m, menubaru)) {
@@ -97,11 +85,14 @@ void menuResepdanbahan(kitchenmll &m) {
         } else if (pil == 7) {
             showAllrecipes(m);
             showAllingredients(m);
-            char idm[15];
-            char idb[15];
-            inputline("ID Menu: ", idm, 15);
-            inputline("ID Bahan: ", idb, 15);
-            int qty = inputint("Jumlah bahan yang dibutuhkan: ");
+            char idm[15], idb[15];
+            int qty;
+            cout << "ID Menu: ";
+            cin >> idm;
+            cout << "ID Bahan: ";
+            cin >> idb;
+            cout << "Jumlah bahan yang dibutuhkan: ";
+            cin >> qty;
             if (connectMenuingredient(m, idm, idb, qty)) {
                 cout << "Relasi menu dan bahan berhasil disimpan." << endl;
             } else {
@@ -110,7 +101,8 @@ void menuResepdanbahan(kitchenmll &m) {
         } else if (pil == 8) {
             showAllrecipes(m);
             char idm[15];
-            inputline("ID Menu yang akan dihapus: ", idm, 15);
+            cout << "ID Menu yang akan dihapus: ";
+            cin >> idm;
             if (deletemenu(m, idm)) {
                 cout << "Menu beserta relasinya berhasil dihapus." << endl;
             } else {
@@ -119,7 +111,8 @@ void menuResepdanbahan(kitchenmll &m) {
         } else if (pil == 9) {
             showAllingredients(m);
             char idb[15];
-            inputline("ID Bahan yang akan dihapus: ", idb, 15);
+            cout << "ID Bahan yang akan dihapus: ";
+            cin >> idb;
             if (deleteingredient(m, idb)) {
                 cout << "Bahan beserta seluruh relasinya berhasil dihapus." << endl;
             } else {
@@ -141,7 +134,6 @@ int main() {
     createstack(cleanplates);
     createstack(dirtyplates);
     createleaderboard(leaderboard);
-    state.seed = 20261211u;
 
     int nextorderid = 101;
     initDefaultkitchen(kitchen, orderq, cleanplates, dirtyplates, state, nextorderid);
@@ -157,7 +149,8 @@ int main() {
         cout << "6. Lihat Leaderboard" << endl;
         cout << "7. Akhiri Shift & Simpan Skor ke Leaderboard" << endl;
         cout << "0. Keluar" << endl;
-        pilihan = inputint("Pilihan: ");
+        cout << "Pilihan: ";
+        cin >> pilihan;
 
         if (pilihan == 1) {
             generateRandomorder(orderq, kitchen, state, nextorderid, 2);
@@ -174,14 +167,15 @@ int main() {
             cout << "Pesanan terdepan saat ini: " << orderq.head->info.namamenu << endl;
             showCookablemenus(kitchen);
             char nama[50];
-            inputline("Masukkan nama menu yang akan dimasak: ", nama, 50);
+            cout << "Masukkan nama menu yang akan dimasak: ";
+            cin >> nama;
             elmmenu* mn = searchMenubyname(kitchen, nama);
 
             if (mn == nullptr) {
                 cout << "Menu tidak ditemukan di daftar resep." << endl;
                 continue;
             }
-            if (!isEqualIgnoreCase(orderq.head->info.namamenu, mn->info.namamenu)) {
+            if (!isEqual(orderq.head->info.namamenu, mn->info.namamenu)) {
                 cout << "Pesanan terdepan adalah " << orderq.head->info.namamenu
                      << ", selesaikan sesuai urutan antrean." << endl;
                 continue;
@@ -191,7 +185,6 @@ int main() {
                 continue;
             }
 
-            // Urutan proses: potong stok -> pakai piring bersih -> sajikan order terdepan
             consumeingredients(kitchen, mn->info.namamenu, mn->info.durasimasak, orderq, state);
 
             int idpiring = -1;
@@ -206,7 +199,9 @@ int main() {
                 cout << "Tidak ada piring kotor untuk dicuci." << endl;
                 continue;
             }
-            int jml = inputint("Mau cuci berapa piring? (3 dtk/piring): ");
+            int jml;
+            cout << "Mau cuci berapa piring? (3 dtk/piring): ";
+            cin >> jml;
             if (jml <= 0) {
                 cout << "Jumlah harus lebih dari 0." << endl;
                 continue;
@@ -222,15 +217,15 @@ int main() {
             showleaderboard(leaderboard);
         } else if (pilihan == 7) {
             char namapemain[50];
-            inputline("Masukkan nama pemain untuk Leaderboard: ", namapemain, 50);
-            if (isEmptyStr(namapemain)) {
-                copyStr(namapemain, "Chef Anonim", 50);
-            }
+            cout << "Masukkan nama pemain untuk Leaderboard (tanpa spasi): ";
+            cin >> namapemain;
             recordGametoleaderboard(leaderboard, namapemain, state);
             cout << "Skor berhasil disimpan." << endl;
             showleaderboard(leaderboard);
 
-            int ulang = inputint("Mulai shift dapur baru? (1 = Ya, 0 = Tetap di sesi ini): ");
+            int ulang;
+            cout << "Mulai shift dapur baru? (1 = Ya, 0 = Tetap di sesi ini): ";
+            cin >> ulang;
             if (ulang == 1) {
                 initDefaultkitchen(kitchen, orderq, cleanplates, dirtyplates, state, nextorderid);
                 cout << "Dapur telah direset untuk shift baru." << endl;

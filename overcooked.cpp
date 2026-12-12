@@ -1,12 +1,5 @@
 #include "overcooked.h"
 
-char toLowerChar(char c) {
-    if (c >= 'A' && c <= 'Z') {
-        return c + 32;
-    }
-    return c;
-}
-
 void copyStr(char dest[], const char src[], int maxLen) {
     int i = 0;
     while (i < maxLen - 1 && src[i] != '\0') {
@@ -16,10 +9,10 @@ void copyStr(char dest[], const char src[], int maxLen) {
     dest[i] = '\0';
 }
 
-bool isEqualIgnoreCase(const char a[], const char b[]) {
+bool isEqual(const char a[], const char b[]) {
     int i = 0;
     while (a[i] != '\0' && b[i] != '\0') {
-        if (toLowerChar(a[i]) != toLowerChar(b[i])) {
+        if (a[i] != b[i]) {
             return false;
         }
         i++;
@@ -27,11 +20,6 @@ bool isEqualIgnoreCase(const char a[], const char b[]) {
     return a[i] == '\0' && b[i] == '\0';
 }
 
-bool isEmptyStr(const char s[]) {
-    return s[0] == '\0';
-}
-
-// LCG sederhana untuk random angka tanpa library tambahan
 int nextrandom(gamestate &state, int maxval) {
     if (maxval <= 0) {
         return 0;
@@ -128,7 +116,6 @@ void tickOrdertimer(orderqueue &q, int costwaktu, int &skor, int &ordergagal) {
             skor -= 10;
             ordergagal++;
 
-            // Hapus node expired dan sambung ulang pointer antrean
             elmorder* hapus = curr;
             if (prev == nullptr) {
                 q.head = curr->next;
@@ -157,7 +144,7 @@ bool serveFrontorder(orderqueue &q, const char namamenumasakan[], int costwaktu,
         return false;
     }
 
-    if (!isEqualIgnoreCase(q.head->info.namamenu, namamenumasakan)) {
+    if (!isEqual(q.head->info.namamenu, namamenumasakan)) {
         cout << "Pesanan terdepan adalah " << q.head->info.namamenu
              << ", tidak cocok dengan " << namamenumasakan << "." << endl;
         return false;
@@ -243,14 +230,6 @@ bool pop(platestack &s, plate &out) {
     return true;
 }
 
-bool peektop(platestack s, plate &out) {
-    if (isEmptystack(s)) {
-        return false;
-    }
-    out = s.top->info;
-    return true;
-}
-
 void showstack(platestack s, const char label[]) {
     cout << label << " (Total: " << s.count << "): ";
     if (isEmptystack(s)) {
@@ -328,7 +307,7 @@ elmrelasi* allocaterelasi(elmingredient* ptrbahan, int qty) {
 elmmenu* searchMenubyid(kitchenmll m, const char idmenu[]) {
     elmmenu* p = m.firstmenu;
     while (p != nullptr) {
-        if (isEqualIgnoreCase(p->info.idmenu, idmenu)) {
+        if (isEqual(p->info.idmenu, idmenu)) {
             return p;
         }
         p = p->next;
@@ -339,7 +318,7 @@ elmmenu* searchMenubyid(kitchenmll m, const char idmenu[]) {
 elmmenu* searchMenubyname(kitchenmll m, const char namamenu[]) {
     elmmenu* p = m.firstmenu;
     while (p != nullptr) {
-        if (isEqualIgnoreCase(p->info.namamenu, namamenu)) {
+        if (isEqual(p->info.namamenu, namamenu)) {
             return p;
         }
         p = p->next;
@@ -350,7 +329,7 @@ elmmenu* searchMenubyname(kitchenmll m, const char namamenu[]) {
 elmingredient* searchIngredientbyid(kitchenmll m, const char idbahan[]) {
     elmingredient* p = m.firstingredient;
     while (p != nullptr) {
-        if (isEqualIgnoreCase(p->info.idbahan, idbahan)) {
+        if (isEqual(p->info.idbahan, idbahan)) {
             return p;
         }
         p = p->next;
@@ -434,7 +413,7 @@ bool deletemenu(kitchenmll &m, const char idmenu[]) {
     elmmenu* curr = m.firstmenu;
     elmmenu* prev = nullptr;
 
-    while (curr != nullptr && !isEqualIgnoreCase(curr->info.idmenu, idmenu)) {
+    while (curr != nullptr && !isEqual(curr->info.idmenu, idmenu)) {
         prev = curr;
         curr = curr->next;
     }
@@ -462,7 +441,7 @@ bool deleteingredient(kitchenmll &m, const char idbahan[]) {
     elmingredient* curring = m.firstingredient;
     elmingredient* preving = nullptr;
 
-    while (curring != nullptr && !isEqualIgnoreCase(curring->info.idbahan, idbahan)) {
+    while (curring != nullptr && !isEqual(curring->info.idbahan, idbahan)) {
         preving = curring;
         curring = curring->next;
     }
@@ -470,7 +449,6 @@ bool deleteingredient(kitchenmll &m, const char idbahan[]) {
         return false;
     }
 
-    // Putus semua relasi di tiap menu yang menunjuk ke bahan ini
     elmmenu* mn = m.firstmenu;
     while (mn != nullptr) {
         elmrelasi* r = mn->firstrelasi;
@@ -652,7 +630,6 @@ void showleaderboard(leaderboardlist l) {
 }
 
 void initDefaultkitchen(kitchenmll &m, orderqueue &q, platestack &cleans, platestack &dirtys, gamestate &state, int &nextorderid) {
-    // Kosongkan data lama kalau dipanggil untuk reset shift baru
     while (!isEmptyqueue(q)) {
         order tmpo;
         dequeue(q, tmpo);
@@ -681,20 +658,18 @@ void initDefaultkitchen(kitchenmll &m, orderqueue &q, platestack &cleans, plates
     state.skor = 0;
     state.ordersukses = 0;
     state.ordergagal = 0;
-    if (state.seed == 0) {
-        state.seed = 20261211u;
-    }
+    state.seed = 20261211u;
     nextorderid = 101;
 
-    insertingredient(m, {"B01", "Roti Burger", 5});
-    insertingredient(m, {"B02", "Daging Patty", 4});
+    insertingredient(m, {"B01", "Roti_Burger", 5});
+    insertingredient(m, {"B02", "Daging_Patty", 4});
     insertingredient(m, {"B03", "Selada", 6});
     insertingredient(m, {"B04", "Tomat", 5});
     insertingredient(m, {"B05", "Keju", 3});
 
-    insertmenu(m, {"M01", "Classic Burger", 8, 50});
-    insertmenu(m, {"M02", "Cheese Burger", 10, 70});
-    insertmenu(m, {"M03", "Fresh Salad", 5, 35});
+    insertmenu(m, {"M01", "Classic_Burger", 8, 50});
+    insertmenu(m, {"M02", "Cheese_Burger", 10, 70});
+    insertmenu(m, {"M03", "Fresh_Salad", 5, 35});
 
     connectMenuingredient(m, "M01", "B01", 1);
     connectMenuingredient(m, "M01", "B02", 1);
@@ -714,6 +689,6 @@ void initDefaultkitchen(kitchenmll &m, orderqueue &q, platestack &cleans, plates
     push(cleans, {4, "Bersih"});
     push(dirtys, {5, "Kotor"});
 
-    enqueue(q, {nextorderid++, "Classic Burger", 35, 50});
-    enqueue(q, {nextorderid++, "Fresh Salad", 40, 35});
+    enqueue(q, {nextorderid++, "Classic_Burger", 35, 50});
+    enqueue(q, {nextorderid++, "Fresh_Salad", 40, 35});
 }

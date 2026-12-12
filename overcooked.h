@@ -5,11 +5,9 @@
 
 using namespace std;
 
-// Helper string manual tanpa <string> dan <cstring>
-char toLowerChar(char c);
+// Helper dasar pengganti <string>
 void copyStr(char dest[], const char src[], int maxLen);
-bool isEqualIgnoreCase(const char a[], const char b[]);
-bool isEmptyStr(const char s[]);
+bool isEqual(const char a[], const char b[]);
 
 struct gamestate {
     int waktuberjalan;
@@ -73,7 +71,6 @@ bool isEmptystack(platestack s);
 elmplate* allocateplate(plate x);
 void push(platestack &s, plate x);
 bool pop(platestack &s, plate &out);
-bool peektop(platestack s, plate &out);
 void showstack(platestack s, const char label[]);
 
 int washplates(platestack &dirtystack, platestack &cleanstack, int jumlah, int costwaktu, orderqueue &q, gamestate &state);
