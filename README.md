@@ -2,11 +2,11 @@
 Aplikasi simulasi dapur berbasis console dalam bahasa C++ yang mereplikasi mekanik dasar game Overcooked. Seluruh struktur data dibuat manual menggunakan pointer dan memori dinamis tanpa memakai container siap pakai dari pustaka standar seperti queue, stack, vector, maupun string.
 
 # Anggota Kelompok
-## Zasqia Alfiqriah (103052500011)
+Zasqia Alfiqriah (103052500011)
 
-## Syifa Rahim (103052500082)
+Syifa Rahim (103052500082)
 
-## Michael Xavier Parthenios Bakowatun (103052500094)
+Michael Xavier Parthenios Bakowatun (103052500094)
 
 # Fitur Program
 Inisialisasi dan reset sesi dapur: menyiapkan data awal bahan, menu, relasi resep, piring bersih dan kotor, pesanan awal, serta status permainan.
