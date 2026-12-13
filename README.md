@@ -1,14 +1,14 @@
-#Overcooked Console Simulator
+# Overcooked Console Simulator
 Aplikasi simulasi dapur berbasis console dalam bahasa C++ yang mereplikasi mekanik dasar game Overcooked. Seluruh struktur data dibuat manual menggunakan pointer dan memori dinamis tanpa memakai container siap pakai dari pustaka standar seperti queue, stack, vector, maupun string.
 
-#Anggota Kelompok
-##Zasqia Alfiqriah (103052500011)
+# Anggota Kelompok
+## Zasqia Alfiqriah (103052500011)
 
-##Syifa Rahim (103052500082)
+## Syifa Rahim (103052500082)
 
-##Michael Xavier Parthenios Bakowatun (103052500094)
+## Michael Xavier Parthenios Bakowatun (103052500094)
 
-#Fitur Program
+# Fitur Program
 Inisialisasi dan reset sesi dapur: menyiapkan data awal bahan, menu, relasi resep, piring bersih dan kotor, pesanan awal, serta status permainan.
 
 Dashboard dapur: menampilkan waktu berjalan, skor, jumlah pesanan sukses dan gagal, tumpukan piring bersih serta kotor dari posisi paling atas, dan daftar antrean pesanan aktif beserta sisa waktunya.
@@ -23,7 +23,7 @@ Manajemen resep dan stok bahan: melihat daftar resep beserta komposisinya, melih
 
 Leaderboard: menyimpan dan menampilkan peringkat pemain secara berurutan dari skor tertinggi (serta jumlah pesanan sukses jika skor sama), lengkap dengan opsi memulai shift baru.
 
-#Struktur Data
+# Struktur Data
 Order Queue (FIFO): singly linked list dengan head, tail, dan count untuk mengatur antrean pesanan agar dilayani sesuai urutan masuk sebelum waktunya habis.
 
 Plate Stack (LIFO): dua stack terpisah untuk piring bersih dan piring kotor dengan top dan count karena piring diambil dan ditumpuk dari bagian paling atas.
@@ -34,7 +34,7 @@ Leaderboard (Singly Linked List terurut): menyimpan rekap skor pemain secara ter
 
 Game State & Helper: menyimpan status sesi permainan serta fungsi bantu manipulasi array char[] (copyStr dan isEqual) dan pembangkit angka acak berbasis seed.
 
-#Berkas Proyek
+# Berkas Proyek
 overcooked.cbp : file proyek Code::Blocks
 
 overcooked.h : deklarasi struct, ADT, dan prototipe fungsi/prosedur
@@ -43,7 +43,7 @@ overcooked.cpp : implementasi fungsi dan prosedur struktur data serta logika per
 
 main.cpp : menu utama di console dan alur jalannya program
 
-#Cara Menjalankan Program
+# Cara Menjalankan Program
 Buka file overcooked.cbp menggunakan Code::Blocks.
 
 Pastikan overcooked.h, overcooked.cpp, dan main.cpp berada di dalam proyek yang sama.
